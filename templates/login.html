@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="container mt-4"><div class="row g-4"><div class="col-md-5"><div class="vcard p-4"><h4>Log in</h4>
+<form method="post"><input name="email" type="email" class="form-control mb-2" placeholder="Email" required>
+<input name="password" type="password" class="form-control mb-3" placeholder="Password" required><button class="btn btn-main w-100">Log in</button></form></div></div>
+<div class="col-md-7"><h5>Demo accounts <small class="text-muted">(password for all: demo123)</small></h5>
+<table class="table table-sm"><tr><th>Name</th><th>Email</th><th>Role</th></tr>{% for u in users %}<tr><td>{{u.name}}</td><td>{{u.email}}</td><td>{{u.role}}</td></tr>{% endfor %}</table></div></div></div>
+{% endblock %}

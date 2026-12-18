@@ -1,0 +1,19 @@
+# Virtual environments
+venv/
+.venv/
+env/
+# Python cache
+__pycache__/
+*.pyc
+# Local database (re-created automatically on start)
+*.db
+*.sqlite3
+instance/
+# Secrets
+.env
+*.env
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

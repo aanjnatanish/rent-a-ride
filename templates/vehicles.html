@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<div class="container mt-4"><h3>Browse vehicles</h3><div class="bg-light p-3 rounded-4 mb-4">{% include "_search.html" %}</div>
+<div class="row g-4">{% for v in vehicles %}{% include "_card.html" %}{% else %}<p class="text-muted">No vehicles match. Try other dates, a different city or a higher budget.</p>{% endfor %}</div></div>
+{% endblock %}

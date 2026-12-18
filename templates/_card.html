@@ -1,0 +1,6 @@
+<div class="col-md-6 col-lg-4"><div class="vcard">
+<div class="vimg">{{ icons.get(v.category,'🚗') }}</div>
+<div class="p-3"><div class="d-flex justify-content-between"><h5 class="mb-1">{{ v.name }}</h5><span class="badge text-bg-success align-self-start">Available</span></div>
+<div class="text-muted small mb-2">{{ v.category }} • {{ v.city }} • {{ v.seats }} seats • {{ v.fuel }}</div>
+<div class="d-flex justify-content-between align-items-center"><span class="price">₹{{ v.daily_rate }}<small class="text-muted fw-normal">/day</small></span>
+<a class="btn btn-main btn-sm" href="/vehicle/{{ v.id }}">View &amp; book</a></div></div></div></div>

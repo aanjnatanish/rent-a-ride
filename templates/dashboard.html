@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block body %}
+<div class="container mt-4"><h3>{{ user.role|capitalize }} dashboard</h3>
+<h5 class="mt-4">{{ 'My bookings' if user.role=='customer' else 'Booking requests' }}</h5>
+<div class="table-responsive"><table class="table align-middle"><tr><th>#</th><th>Vehicle</th>{% if user.role!='customer' %}<th>Customer</th>{% endif %}<th>Dates</th><th>Total</th><th>Status</th><th></th></tr>
+{% for b in bookings %}<tr><td>{{b.id}}</td><td>{{b.vname}}</td>{% if user.role!='customer' %}<td>{{b.cname}}</td>{% endif %}
+<td>{{b.start_date}} to {{b.end_date}} ({{b.days}}d)</td><td>₹{{b.total}}</td>
+<td><span class="badge text-bg-{{ {'pending':'warning','confirmed':'success','rejected':'danger','cancelled':'secondary'}[b.status] }}">{{b.status}}</span></td>
+<td class="text-nowrap">{% if user.role!='customer' and b.status=='pending' %}
+<form method="post" action="/booking/{{b.id}}/confirm" class="d-inline"><button class="btn btn-sm btn-success">Accept</button></form>
+<form method="post" action="/booking/{{b.id}}/reject" class="d-inline"><button class="btn btn-sm btn-outline-danger">Reject</button></form>{% endif %}
+{% if b.status in ('pending','confirmed') %}<form method="post" action="/booking/{{b.id}}/cancel" class="d-inline"><button class="btn btn-sm btn-outline-secondary">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="text-muted">No bookings yet. <a href="/vehicles">Browse vehicles</a></td></tr>{% endfor %}</table></div>
+{% if user.role in ('owner','agency','admin') %}
+<h5 class="mt-4">{{ 'All vehicles' if user.role=='admin' else 'My vehicles' }}</h5>
+<div class="table-responsive"><table class="table align-middle"><tr><th>Name</th><th>Type</th><th>City</th><th>₹/day</th><th>Listing</th><th></th></tr>
+{% for v in vs %}<tr><td>{{v.name}}</td><td>{{v.category}}</td><td>{{v.city}}</td><td>{{v.daily_rate}}</td><td>{{ 'Active' if v.active else 'Hidden' }}</td>
+<td><form method="post" action="/toggle/{{v.id}}"><button class="btn btn-sm btn-outline-secondary">{{ 'Hide' if v.active else 'Show' }}</button></form></td></tr>{% endfor %}</table></div>
+{% if user.role!='admin' %}<h5 class="mt-4">List a new vehicle</h5>
+<form method="post" action="/add_vehicle" class="row g-2 bg-light p-3 rounded-4">
+<div class="col-md-4"><input name="name" class="form-control" placeholder="Vehicle name" required></div>
+<div class="col-md-2"><select name="category" class="form-select">{% for c in icons %}<option>{{c}}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input name="city" class="form-control" placeholder="City" required></div>
+<div class="col-md-2"><input name="daily_rate" type="number" min="1" class="form-control" placeholder="₹ per day" required></div>
+<div class="col-md-2"><input name="deposit" type="number" min="0" class="form-control" placeholder="Deposit" required></div>
+<div class="col-md-2"><input name="seats" type="number" min="1" class="form-control" placeholder="Seats" required></div>
+<div class="col-md-2"><select name="fuel" class="form-select"><option>Petrol</option><option>Diesel</option><option>Electric</option></select></div>
+<div class="col-md-2"><button class="btn btn-main w-100">List vehicle</button></div></form>{% endif %}{% endif %}</div>
+{% endblock %}

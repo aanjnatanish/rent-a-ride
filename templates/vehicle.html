@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<div class="container mt-4"><div class="row g-4"><div class="col-lg-7">
+<div class="vcard"><div class="vimg" style="font-size:110px">{{ icons.get(v.category,'🚗') }}</div><div class="p-4">
+<h3>{{ v.name }}</h3><p class="text-muted">{{ v.category }} • {{ v.city }} • {{ v.seats }} seats • {{ v.fuel }}</p>
+<p>Listed by <b>{{ v.owner }}</b> ({{ v.owner_role }}).</p>
+<h6>Already booked (confirmed)</h6>{% for b in booked %}<span class="badge text-bg-warning me-1">{{ b.start_date }} to {{ b.end_date }}</span>{% else %}<span class="text-muted">No confirmed bookings yet.</span>{% endfor %}
+</div></div></div>
+<div class="col-lg-5"><div class="vcard p-4"><div class="price mb-3">₹{{ v.daily_rate }}/day • deposit ₹{{ v.deposit }}</div>
+<form method="post"><label class="form-label">Pick-up date</label><input id="s" type="date" name="start" min="{{ today }}" class="form-control mb-2" required>
+<label class="form-label">Return date</label><input id="e" type="date" name="end" min="{{ today }}" class="form-control mb-2" required>
+<label class="form-label">Note to owner (optional)</label><textarea name="note" class="form-control mb-3" rows="2"></textarea>
+<div class="bg-light rounded p-3 mb-3 small" id="est">Select dates to see the price estimate.</div>
+<button class="btn btn-main w-100">Send booking request</button></form>
+<p class="small text-muted mt-2 mb-0">Estimate = daily rate × days + refundable deposit. Payment is not collected in this prototype.</p></div></div></div></div>
+<script>
+const rate={{ v.daily_rate }},dep={{ v.deposit }};
+function calc(){const s=document.getElementById('s').value,e=document.getElementById('e').value,o=document.getElementById('est');
+if(!s||!e)return;const d=Math.round((new Date(e)-new Date(s))/864e5);
+o.innerHTML=d<1?'Return date must be after pick-up date.':`₹${rate} × ${d} day(s) = ₹${rate*d}<br>Deposit: ₹${dep}<br><b>Estimated total: ₹${rate*d+dep}</b>`;}
+document.getElementById('s').onchange=document.getElementById('e').onchange=calc;
+</script>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><div class="container"><div class="row"><div class="col-lg-8">
+<h1>Rent the right ride, for the days you need it.</h1>
+<p class="lead text-secondary">Browse cars, bikes and scooters from individual owners and rental agencies, see the total price up front, and send a booking request in a minute.</p></div></div>
+<div class="bg-white p-3 rounded-4 shadow-sm mt-4">{% set f = None %}{% include "_search.html" %}</div></div></section>
+<div class="container mt-5"><div class="d-flex justify-content-between align-items-center mb-3"><h3>Featured vehicles</h3><a href="/vehicles">See all</a></div>
+<div class="row g-4">{% for v in vehicles %}{% include "_card.html" %}{% endfor %}</div></div>
+{% endblock %}
